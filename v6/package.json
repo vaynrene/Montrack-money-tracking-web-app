@@ -1,0 +1,22 @@
+{
+  "name": "montrack-v6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:portable": "node scripts/serve-montrack.mjs",
+    "build": "node scripts/serve-montrack.mjs --build",
+    "build:portable": "npm run build",
+    "build:vite": "vite build"
+  },
+  "dependencies": {
+    "@expo-google-fonts/noto-sans": "^0.4.2",
+    "@supabase/supabase-js": "^2.89.0",
+    "exceljs": "^4.4.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta id="theme-color" name="theme-color" content="#101011">
+  <title>MonTrack — Expense ledger</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MonTrack">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/montrack-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/montrack-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <!-- Shared icons and coin mark -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-ledger" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="4" cy="19" r=".9"/></symbol>
+      <symbol id="icon-summary" viewBox="0 0 24 24"><path d="M5 20V12M12 20V7M19 20V3"/></symbol>
+      <symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M9 3h6l.5 3 2 .9 2.7-1.1 3 5.2-2.3 1.9v2.2l2.3 1.9-3 5.2-2.7-1.1-2 .9-.5 3H9l-.5-3-2-.9-2.7 1.1-3-5.2 2.3-1.9v-2.2L.8 11l3-5.2 2.7 1.1 2-.9z" transform="translate(2 1) scale(.83)"/></symbol>
+      <symbol id="icon-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1c0-2.6 3.1-4.5 7-4.5s7 1.9 7 4.5v1"/></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="icon-food" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 0-4 4-4 8h4"/></symbol>
+      <symbol id="icon-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 1h2a2 2 0 0 1 0 4h-2M2 21h18M8 2v3m5-3v3"/></symbol>
+      <symbol id="icon-transport" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5m-16 6v-3l2-3h14l2 3v3zM5 16v3m14-3v3M7 13h.1m9.9 0h.1"/></symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM9 9V6a3 3 0 1 1 6 0v3"/></symbol>
+      <symbol id="icon-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6c-3-3-8-3-10-2v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-2-1-7-1-10 2zm0 0v14"/></symbol>
+      <symbol id="icon-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h14V10m-9 11v-7h4v7"/></symbol>
+      <symbol id="icon-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zm9 0v14m0-14H8a2.5 2.5 0 1 1 2-4zm0 0h4a2.5 2.5 0 1 0-2-4z"/></symbol>
+      <symbol id="icon-fitness" viewBox="0 0 24 24"><path d="M7 5H4v14h3zm13 0h-3v14h3zM7 12h10M2 9v6m20-6v6"/></symbol>
+      <symbol id="icon-travel" viewBox="0 0 24 24"><path d="M3 13v-2l8-4V4a1 1 0 0 1 2 0v3l8 4v2l-8-2v5l3 2v2l-4-1-4 1v-2l3-2v-5z"/></symbol>
+      <symbol id="icon-other" viewBox="0 0 24 24"><circle cx="5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="19" cy="12" r=".9"/></symbol>
+    </defs>
+  </svg>
+  <template id="coin-mark">
+    <span class="coin-mark" aria-hidden="true"><span class="coin silver"></span><span class="coin gold"></span></span>
+  </template>
+  <!-- Sign-in, account creation, recovery, and demo entry -->
+  <section id="entry" class="entry" aria-labelledby="entry-title">
+    <div id="currency-field" class="currency-field" aria-hidden="true"></div>
+    <div class="entry-content">
+      <div class="entry-brand"><span data-coins></span><span class="wordmark">MonTrack</span></div>
+      <div class="entry-card">
+        <h1 id="entry-title">Your expense ledger</h1>
+        <form id="cloud-form" class="cloud-form login-form" hidden>
+          <label class="login-field"><span class="visually-hidden">Email</span>
+            <input type="email" name="email" placeholder="Email" autocomplete="username" required>
+            <svg class="icon" aria-hidden="true"><use href="#icon-account"/></svg>
+          </label>
+          <label class="login-field"><span class="visually-hidden">Password</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+            <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
+          </label>
+          <div class="login-options">
+            <label class="remember-option"><input class="switch" type="checkbox" role="switch" name="remember" checked> Remember me</label>
+            <button type="button" class="auth-link" data-auth-view="forgot">Forgot password?</button>
+          </div>
+          <button type="submit" class="primary">Sign in</button>
+          <p class="login-register">Don't have an account? <button type="button" class="auth-link" data-auth-view="signup">Sign up</button></p>
+        </form>
+        <form id="signup-form" class="cloud-form" hidden>
+          <label>Email<input type="email" name="email" autocomplete="username" required></label>
+          <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Confirm password<input type="password" name="confirmation" autocomplete="new-password" minlength="8" required></label>
+          <button type="submit" class="primary">Create account</button>
+          <button type="button" class="secondary" data-auth-view="signin">Back to sign in</button>
+        </form>
+        <form id="forgot-form" class="cloud-form" hidden>
+          <label>Email<input type="email" name="email" autocomplete="username" required></label>
+          <button type="submit" class="primary">Send reset link</button>
+          <button type="button" class="secondary" data-auth-view="signin">Back to sign in</button>
+        </form>
+        <form id="reset-form" class="cloud-form" hidden>
+          <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Confirm password<input type="password" name="confirmation" autocomplete="new-password" minlength="8" required></label>
+          <button type="submit" class="primary">Update password</button>
+          <button type="button" class="secondary" data-auth-view="signin">Back to sign in</button>
+        </form>
+        <button type="button" id="recovery-back" class="secondary" data-auth-view="signin" hidden>Back to sign in</button>
+        <p id="cloud-auth-status" class="error" role="status"></p>
+        <p id="demo-description">Explore MonTrack with sample expenses saved in this browser.</p>
+        <button type="button" id="enter" class="primary">Open demo ledger <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ledger, summary, and desktop and mobile navigation -->
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span data-coins></span><span class="wordmark">MonTrack</span></div>
+      <nav aria-label="Main navigation">
+        <button type="button" data-view="ledger" class="nav-item"><svg class="icon" aria-hidden="true"><use href="#icon-ledger"/></svg> Ledger</button>
+        <button type="button" data-view="summary" class="nav-item"><svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg> Summary</button>
+        <button type="button" data-add class="primary sidebar-add"><svg class="icon" aria-hidden="true"><use href="#icon-add"/></svg> Add expense</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" data-settings class="nav-item"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg> Settings</button>
+        <div class="demo-label"><span aria-hidden="true"></span><span id="ledger-mode">Demo ledger</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="workspace-bar">
+        <div class="brand mobile-brand"><span data-coins></span><span class="wordmark">MonTrack</span></div>
+        <div class="header-actions">
+          <button type="button" data-settings class="icon-button mobile-settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></button>
+          <button type="button" id="open-account" class="icon-button profile-button" aria-label="Profile" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-account"/></svg>
+          </button>
+        </div>
+      </div>
+      <header class="page-header">
+        <h1 id="page-title" tabindex="-1">Ledger</h1>
+        <div class="period-controls" aria-label="Statement controls">
+          <button type="button" id="previous" class="icon-button period-step" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg></button>
+          <details id="period-picker" class="period-picker">
+            <summary><span id="selected-period"></span><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></summary>
+            <div class="period-menu">
+              <label>Month<select id="month"></select></label>
+              <label>Year<select id="year"></select></label>
+            </div>
+          </details>
+          <button type="button" id="next" class="icon-button period-step" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+        </div>
+      </header>
+      <div class="ledger-column">
+        <div class="totals" aria-label="Spending totals">
+          <p id="offline-status" class="offline-status" role="status" hidden></p>
+          <button type="button" id="today-total" class="total shine"><span>Today</span><strong></strong></button>
+          <div class="private-total">
+            <button type="button" id="month-total" class="total"><span></span><strong id="month-amount" hidden></strong><strong aria-label="Amount hidden">*****</strong></button>
+            <button type="button" class="total-eye" data-total-eye="month" aria-controls="month-amount" aria-label="Show month total"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/><path class="eye-slash" d="M3 3l18 18"/></svg></button>
+          </div>
+          <div class="private-total">
+            <button type="button" id="year-total" class="total"><span></span><strong id="year-amount" hidden></strong><strong aria-label="Amount hidden">*****</strong></button>
+            <button type="button" class="total-eye" data-total-eye="year" aria-controls="year-amount" aria-label="Show year total"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/><path class="eye-slash" d="M3 3l18 18"/></svg></button>
+          </div>
+        </div>
+        <section id="ledger" class="panel ledger" aria-labelledby="ledger-heading">
+          <div>
+            <div class="panel-heading">
+              <h2 id="ledger-heading"></h2>
+              <div id="ledger-matched-total" class="statement-total" hidden><span>Matched total</span> <strong id="ledger-total"></strong></div>
+            </div>
+            <div class="ledger-search" role="search" aria-label="Ledger">
+              <div class="search-field">
+                <input id="expense-search" type="search" aria-label="Search expenses" aria-controls="expense-list" placeholder="Search expenses…" autocomplete="off" maxlength="120">
+                <button type="button" id="clear-expense-search" hidden>Clear</button>
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              </div>
+              <p id="expense-search-status" class="search-status" role="status"></p>
+            </div>
+          </div>
+          <div id="expense-list" class="scrollable-list" role="region" aria-labelledby="ledger-heading" tabindex="0"></div>
+        </section>
+        <section id="annual" class="panel ledger" aria-labelledby="annual-heading" hidden>
+          <div class="panel-heading report-heading"><h2 id="annual-heading">Expenses by month</h2>
+            <details id="report-menu" class="report-menu">
+              <summary>Export report</summary>
+              <div class="report-options">
+                <label><span id="report-period-label">Period</span><select id="report-period" aria-labelledby="report-period-label"><option value="month">Selected month</option><option value="year">Selected year</option></select></label>
+                <button type="button" class="secondary" data-report="pdf">PDF</button>
+                <button type="button" class="secondary" data-report="xlsx">Excel</button>
+                <p id="report-status" class="status" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div id="annual-list" class="scrollable-list"></div>
+        </section>
+      </div>
+      <aside id="breakdown" class="panel breakdown" aria-labelledby="breakdown-heading">
+        <div class="panel-heading"><h2 id="breakdown-heading">Spending</h2><p id="breakdown-period"></p></div>
+        <div class="panel-body scrollable-list" role="region" aria-label="Spending details" tabindex="0">
+          <div id="daily-chart" class="daily-chart" aria-hidden="true"></div>
+          <ul id="category-list" class="figures category-list" aria-label="Spending by category"></ul>
+          <details class="chart-values">
+            <summary id="daily-totals-label">Daily totals</summary>
+            <ul id="daily-values" class="figures scrollable-list" aria-labelledby="daily-totals-label" tabindex="0"></ul>
+          </details>
+        </div>
+      </aside>
+      <p id="status" class="status" role="status"></p>
+    </main>
+    <div id="mobile-scrollbar" class="mobile-scrollbar" aria-hidden="true" hidden><span></span></div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" data-view="ledger" class="nav-item"><svg class="icon" aria-hidden="true"><use href="#icon-ledger"/></svg> Ledger</button>
+      <button type="button" data-view="summary" class="nav-item"><svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg> Summary</button>
+      <button type="button" data-add class="primary"><svg class="icon" aria-hidden="true"><use href="#icon-add"/></svg> Add expense</button>
+    </nav>
+  </div>
+
+  <!-- Expense, preferences, and account dialogs -->
+  <dialog id="expense-dialog" class="sheet" aria-labelledby="expense-title">
+    <form id="expense-form">
+      <div class="sheet-heading"><h2 id="expense-title">Add expense</h2><button type="button" data-close class="icon-button" aria-label="Close expense form">×</button></div>
+      <label><span id="expense-amount-label">Amount (₱)</span><input name="amount" required inputmode="decimal" placeholder="0.00" maxlength="13" autofocus></label>
+      <label>Description<input name="description" required maxlength="120" placeholder="e.g. Lunch"></label>
+      <label>Date<input type="date" name="date" required min="1900-01-01" max="9999-12-31"></label>
+      <div>
+        <label>Category
+          <select name="category">
+            <option value="">Uncategorized</option><option>Food &amp; Drinks</option><option>Transport</option>
+            <option>Groceries</option><option>Shopping</option><option>Bills</option><option>Other</option>
+          </select>
+        </label>
+        <button type="button" id="new-expense-category" class="secondary category-add">+ New category</button>
+      </div>
+      <label>Note <small>(optional)</small><textarea name="note" rows="2" maxlength="500"></textarea></label>
+      <div class="sheet-actions expense-actions">
+        <p id="expense-error" class="error" role="alert"></p>
+        <div id="delete-confirm" class="delete-confirm" hidden>
+          <p>Delete this expense from your ledger?</p>
+          <div class="expense-action-buttons">
+            <button type="button" id="cancel-delete" class="secondary">Keep expense</button>
+            <button type="button" id="confirm-delete" class="danger">Confirm delete</button>
+          </div>
+        </div>
+        <div id="expense-edit-actions" class="expense-action-buttons">
+          <button type="button" id="delete-expense" class="danger" hidden>Delete expense</button>
+          <button type="submit" id="save-expense" class="primary">Save expense</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
+    <div class="sheet-heading"><h2 id="settings-title">Settings</h2><button type="button" data-close class="icon-button" aria-label="Close settings">×</button></div>
+    <label class="check-row">Dark mode <input class="switch" type="checkbox" role="switch" data-preference="theme" checked></label>
+    <label class="check-row">Motion <input class="switch" type="checkbox" role="switch" data-preference="motion" checked></label>
+    <label class="check-row">Hide month and year amounts <input class="switch" type="checkbox" role="switch" data-preference="hideTotals" checked></label>
+    <label class="check-row mobile-totals-setting">Keep totals visible while scrolling <input class="switch" type="checkbox" role="switch" data-preference="stickyTotals" checked></label>
+    <label class="check-row">Floating currency symbols on sign-in <input class="switch" type="checkbox" role="switch" data-preference="currency" checked></label>
+    <label class="check-row">Sound <input class="switch" type="checkbox" role="switch" data-preference="sound" checked></label>
+    <button type="button" id="preview-sound" class="secondary">Preview sound</button>
+    <label class="display-currency-setting">Display currency
+      <select data-preference="displayCurrency" aria-describedby="currency-help"></select>
+      <small id="currency-help">Applies to the ledger, expense forms, and exports. Numeric amounts stay the same.</small>
+    </label>
+    <button type="button" id="manage-categories" class="secondary">Manage categories</button>
+    <p id="settings-status" class="status" role="status"></p>
+    <button type="button" id="refresh-ledger" class="secondary" hidden>Refresh cloud ledger</button>
+  </dialog>
+
+  <dialog id="category-dialog" class="sheet" aria-labelledby="category-title">
+    <div class="sheet-heading"><h2 id="category-title">Categories</h2><button type="button" data-close class="icon-button" aria-label="Close categories">x</button></div>
+    <div id="category-manager">
+      <button type="button" id="new-managed-category" class="primary">+ New category</button>
+      <ul id="managed-category-list" class="managed-category-list" aria-label="Your categories"></ul>
+    </div>
+    <form id="category-form" hidden>
+      <label id="category-name-field">Name<input name="label" maxlength="60" required></label>
+      <fieldset id="category-icon-field" class="category-icons"><legend>Icon</legend><div id="category-icon-choices"></div></fieldset>
+      <div class="account-form-actions">
+        <button type="button" id="category-form-back" class="secondary">Back</button>
+        <button type="submit" class="primary" id="save-category">Save category</button>
+      </div>
+    </form>
+    <p id="category-status" class="status" role="status"></p>
+  </dialog>
+
+  <dialog id="account-dialog" class="sheet account-sheet" aria-labelledby="account-title">
+    <div class="sheet-heading"><h2 id="account-title">Your account</h2><button type="button" data-close class="icon-button" aria-label="Close profile">×</button></div>
+    <div id="account-home">
+      <p id="account-address" class="account-address"></p>
+      <div id="account-actions" class="account-actions">
+        <button type="button" class="secondary" data-account-view="email">Change email</button>
+        <button type="button" class="secondary" data-account-view="password">Change password</button>
+        <button type="button" class="danger" data-account-view="delete">Delete account</button>
+      </div>
+      <button type="button" id="leave" class="secondary">Sign out</button>
+    </div>
+    <form id="email-form" class="account-form" hidden>
+      <h3>Change email</h3>
+      <label>New email<input type="email" name="email" autocomplete="email" required></label>
+      <div class="account-form-actions"><button type="button" data-account-view="home" class="secondary">Back</button><button type="submit" class="primary">Change email</button></div>
+    </form>
+    <form id="password-form" class="account-form" hidden>
+      <h3>Change password</h3>
+      <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Confirm new password<input type="password" name="confirmation" autocomplete="new-password" minlength="6" required></label>
+      <div class="account-form-actions"><button type="button" data-account-view="home" class="secondary">Back</button><button type="submit" class="primary">Update password</button></div>
+    </form>
+    <form id="delete-form" class="account-form" hidden>
+      <h3>Delete account</h3>
+      <p>This permanently deletes your MonTrack account, expenses, and categories.</p>
+      <label>Current password<input type="password" name="password" autocomplete="current-password" required></label>
+      <div class="account-form-actions"><button type="button" data-account-view="home" class="secondary">Keep account</button><button type="submit" class="danger">Permanently delete account</button></div>
+    </form>
+    <p id="account-status" class="status" role="status"></p>
+  </dialog>
+  <noscript>Enable JavaScript to open the MonTrack demo.</noscript>
+</body>
+</html>
