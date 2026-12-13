@@ -2,6 +2,8 @@
 
 MonTrack V6 continues V5 with private expense ledgers, offline entry, and iPhone support. [Open the V6 source and setup guide](v6/README.md).
 
+[Open MonTrack V6](https://montrack-v6.montrack.workers.dev/)
+
 # MonTrack
 
 MonTrack is a full-stack web-based personal finance management application designed to help users monitor their income, expenses, budgets, and overall financial activity. The application provides an intuitive dashboard with analytics and secure account management, making personal budgeting simple and organized.
