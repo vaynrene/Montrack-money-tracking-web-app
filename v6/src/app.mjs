@@ -317,31 +317,30 @@ function renderBreakdown(totals, year, month) {
   const categoryList = get('category-list');
   chart.replaceChildren();
   chart.toggleAttribute('data-yearly', annual);
-  get('daily-totals-label').textContent = annual ? 'Monthly totals' : 'Daily totals';
+  get('daily-totals-label').textContent = annual ? `Daily totals for ${months[month]} ${year}` : 'Daily totals';
   values.replaceChildren();
   categoryList.replaceChildren();
   if (ledgerError) {
     categoryList.append(element('li', ledgerError));
     return;
   }
+  const daily = new Map(totals.daily.map(([date, group]) => [Number(date.slice(-2)), group.total]));
+  const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
   if (annual) {
     plotSpending(chart, totals.yearly.map((amount, index) => {
       const label = shortMonth.format(Date.UTC(year, index));
       return { amount, label, tick: index % 3 === 0 || index === 11 ? label : '' };
     }));
-    values.append(...totals.yearly.map((amount, index) => figure(months[index], amount)));
   } else {
-    const daily = new Map(totals.daily.map(([date, group]) => [Number(date.slice(-2)), group.total]));
-    const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
     const last = Math.min(days, Math.max(5, ...daily.keys()));
     const monthLabel = shortMonth.format(Date.UTC(year, month));
     plotSpending(chart, Array.from({ length: 5 }, (_, index) => {
       const day = last - 4 + index;
       return { amount: daily.get(day) ?? 0, label: monthLabel + ' ' + day };
     }));
-    for (let day = 1; day <= days; day += 1) {
-      values.append(figure(months[month] + ' ' + day, daily.get(day) ?? 0));
-    }
+  }
+  for (let day = 1; day <= days; day += 1) {
+    values.append(figure(months[month] + ' ' + day, daily.get(day) ?? 0));
   }
   const periodTotal = annual ? totals.yearTotal : totals.monthTotal;
   for (const [category, amount] of (annual ? totals.yearCategories : totals.categories)) {
